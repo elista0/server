@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Clock</title>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@300;400;700&family=Lato:wght@300;400&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;-webkit-box-sizing:border-box;-moz-box-sizing:border-box;box-sizing:border-box;}
+
+:root{
+  --navy:#0b1520;
+  --panel:#111d2c;
+  --card:#16273b;
+  --border:rgba(201,168,76,0.18);
+  --gold:#c9a84c;
+  --gold2:rgba(201,168,76,0.55);
+  --muted:#6e859e;
+  --white:#ffffff;
+  --dim:#a8bdd4;
+}
+
+html,body{width:100%;height:100%;overflow:hidden;}
+
+body{
+  background:var(--navy);
+  color:var(--white);
+  font-family:'Lato',sans-serif;
+  font-weight:300;
+  display:-webkit-box;display:-ms-flexbox;display:flex;
+  -webkit-box-orient:vertical;-webkit-box-direction:normal;-ms-flex-direction:column;flex-direction:column;
+  position:relative;
+}
+
+/* bg */
+.bg-glow{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0;
+  background:radial-gradient(ellipse 55% 45% at 50% 42%,rgba(201,168,76,0.06) 0%,transparent 70%);}
+.bg-grid{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0;
+  background-image:radial-gradient(rgba(201,168,76,0.045) 1px,transparent 1px);background-size:44px 44px;}
+
+/* ═══════════════════════════════
+   TOP BAR — current conditions
+═══════════════════════════════ */
+.top-bar{
+  position:relative;z-index:2;
+  background:var(--panel);
+  border-bottom:1px solid var(--border);
+  padding:10px clamp(16px,3vw,48px);
+  display:-webkit-box;display:-ms-flexbox;display:flex;
+  -webkit-box-align:center;-ms-flex-align:center;align-items:center;
+  -webkit-box-pack:justify;-ms-flex-pack:justify;justify-content:space-between;
+  gap:12px;
+  -ms-flex-wrap:nowrap;flex-wrap:nowrap;
+}
+
+/* left cluster: icon + temp + meta */
+.tb-left{
+  display:-webkit-box;display:-ms-flexbox;display:flex;
+  -webkit-box-align:center;-ms-flex-align:center;align-items:center;
+  gap:clamp(8px,1.8vw,20px);
+}
+.tb-icon{font-size:clamp(22px,3.5vw,40px);line-height:1;-ms-flex-negative:0;flex-shrink:0;}
+.tb-temp{
+  font-family:'Roboto Condensed',sans-serif;
+  font-size:clamp(24px,4vw,44px);
+  font-weight:700;color:var(--white);line-height:1;
+  -ms-flex-negative:0;flex-shrink:0;
+}
+.tb-temp sup{font-size:.42em;color:var(--gold);vertical-align:top;margin-top:3px;display:inline-block;}
+.tb-meta{display:-webkit-box;display:-ms-flexbox;display:flex;-webkit-box-orient:vertical;-webkit-box-direction:normal;-ms-flex-direction:column;flex-direction:column;-webkit-box-pack:center;-ms-flex-pack:center;justify-content:center;}
+.tb-location{font-size:clamp(8px,1vw,11px);letter-spacing:4px;text-transform:uppercase;color:var(--gold);margin-bottom:2px;white-space:nowrap;}
+.tb-desc{font-size:clamp(9px,1.1vw,12px);letter-spacing:2px;text-transform:uppercase;color:var(--muted);white-space:nowrap;}
+
+/* right cluster: stat pills */
+.tb-right{
+  display:-webkit-box;display:-ms-flexbox;display:flex;
+  -webkit-box-align:center;-ms-flex-align:center;align-items:center;
+  gap:clamp(6px,1.5vw,20px);
+  -ms-flex-negative:0;flex-shrink:0;
+}
+.tb-pill{text-align:center;}
+.tb-pill-lbl{font-size:clamp(7px,.9vw,9px);letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:1px;}
+.tb-pill-val{font-family:'Roboto Condensed',sans-serif;font-size:clamp(14px,2vw,22px);font-weight:700;color:var(--white);line-height:1;}
+.tb-pill-unit{font-size:clamp(7px,.9vw,9px);color:var(--muted);}
+.tb-sep{width:1px;height:clamp(22px,3vh,36px);background:var(--border);}
+
+/* unit toggle */
+.tb-toggle{display:-webkit-box;display:-ms-flexbox;display:flex;gap:4px;-ms-flex-negative:0;flex-shrink:0;}
+.tb-toggle button{
+  background:none;border:1px solid rgba(201,168,76,0.25);color:var(--muted);
+  font-family:'Lato',sans-serif;font-size:clamp(8px,1vw,10px);
+  letter-spacing:2px;text-transform:uppercase;
+  padding:3px 8px;cursor:pointer;
+  -webkit-border-radius:2px;border-radius:2px;
+  -webkit-transition:all .2s;transition:all .2s;
+}
+.tb-toggle button.active,.tb-toggle button:hover{border-color:var(--gold);color:var(--gold);background:rgba(201,168,76,0.06);}
+
+/* ═══════════════════════════════
+   CLOCK — fills remaining space
+═══════════════════════════════ */
+.clock-section{
+  position:relative;z-index:1;
+  -webkit-box-flex:1;-ms-flex:1;flex:1;
+  display:-webkit-box;display:-ms-flexbox;display:flex;
+  -webkit-box-orient:vertical;-webkit-box-direction:normal;-ms-flex-direction:column;flex-direction:column;
+  -webkit-box-align:center;-ms-flex-align:center;align-items:center;
+  -webkit-box-pack:center;-ms-flex-pack:center;justify-content:center;
+  padding:0 24px;
+}
+
+.date-line{
+  font-family:'Lato',sans-serif;font-weight:400;
+  font-size:clamp(10px,1.4vw,15px);
+  letter-spacing:6px;text-transform:uppercase;
+  color:var(--gold);margin-bottom:clamp(8px,2vh,24px);
+}
+
+/* Main time display */
+.time-wrap{
+  display:-webkit-box;display:-ms-flexbox;display:flex;
+  -webkit-box-align:center;-ms-flex-align:center;align-items:center;
+  -webkit-box-pack:center;-ms-flex-pack:center;justify-content:center;
+  gap:0;
+}
+
+.time-hm{
+  font-family:'Roboto Condensed',sans-serif;
+  font-size:clamp(100px,21vw,210px);
+  font-weight:700;
+  color:var(--white);
+  letter-spacing:-3px;
+  line-height:1;
+  font-variant-numeric:tabular-nums;
+  -webkit-font-feature-settings:"tnum";
+  font-feature-settings:"tnum";
+}
+
+.time-colon{
+  font-family:'Roboto Condensed',sans-serif;
+  font-size:clamp(100px,21vw,210px);
+  font-weight:300;
+  color:var(--gold2);
+  line-height:1;
+  margin:0 clamp(2px,0.4vw,8px);
+  position:relative;
+  top:-0.04em;
+}
+
+/* seconds + AM/PM stacked to the right */
+.time-side{
+  display:-webkit-box;display:-ms-flexbox;display:flex;
+  -webkit-box-orient:vertical;-webkit-box-direction:normal;-ms-flex-direction:column;flex-direction:column;
+  -webkit-box-align:start;-ms-flex-align:start;align-items:flex-start;
+  -webkit-box-pack:center;-ms-flex-pack:center;justify-content:center;
+  margin-left:clamp(6px,1.2vw,16px);
+  gap:4px;
+}
+.time-ampm{
+  font-family:'Lato',sans-serif;font-weight:400;
+  font-size:clamp(12px,1.8vw,20px);
+  letter-spacing:4px;color:var(--gold);
+  text-transform:uppercase;
+}
+.time-sec{
+  font-family:'Roboto Condensed',sans-serif;
+  font-size:clamp(28px,5vw,60px);
+  font-weight:300;
+  color:rgba(255,255,255,0.3);
+  letter-spacing:1px;
+  line-height:1;
+}
+
+.clock-rule{
+  width:clamp(40px,8vw,100px);height:1px;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent);
+  margin:clamp(10px,2vh,28px) auto clamp(2px,0.5vh,8px);
+}
+
+/* ═══════════════════════════════
+   BOTTOM PANEL — forecast
+═══════════════════════════════ */
+.bottom-panel{
+  position:relative;z-index:2;
+  background:var(--panel);
+  border-top:1px solid var(--border);
+}
+
+.panel-tabs{
+  display:-webkit-box;display:-ms-flexbox;display:flex;
+  -webkit-box-align:center;-ms-flex-align:center;align-items:center;
+  gap:0;
+  border-bottom:1px solid var(--border);
+  padding:0 clamp(12px,2vw,32px);
+}
+
+.panel-tab{
+  background:none;border:none;
+  font-family:'Lato',sans-serif;font-size:clamp(9px,1.1vw,11px);
+  letter-spacing:3px;text-transform:uppercase;
+  color:var(--muted);padding:8px 16px;cursor:pointer;
+  border-bottom:2px solid transparent;
+  margin-bottom:-1px;
+  -webkit-transition:all .2s;transition:all .2s;
+}
+.panel-tab.active{color:var(--gold);border-bottom-color:var(--gold);}
+.panel-tab:hover{color:var(--dim);}
+
+/* Forecast scroll row */
+.forecast-row{
+  display:-webkit-box;display:-ms-flexbox;display:flex;
+  -webkit-box-align:stretch;-ms-flex-align:stretch;align-items:stretch;
+  overflow-x:auto;
+  padding:10px clamp(8px,1.5vw,24px);
+  gap:4px;
+  -ms-overflow-style:none;scrollbar-width:none;
+}
+.forecast-row::-webkit-scrollbar{display:none;}
+
+.fc-card{
+  -ms-flex-negative:0;flex-shrink:0;
+  background:var(--card);
+  border:1px solid var(--border);
+  -webkit-border-radius:3px;border-radius:3px;
+  padding:8px 10px;
+  text-align:center;
+  min-width:clamp(54px,7vw,80px);
+  display:-webkit-box;display:-ms-flexbox;display:flex;
+  -webkit-box-orient:vertical;-webkit-box-direction:normal;-ms-flex-direction:column;flex-direction:column;
+  -webkit-box-align:center;-ms-flex-align:center;align-items:center;
+  gap:3px;
+}
+.fc-card.now-card{border-color:var(--gold);background:rgba(201,168,76,0.07);}
+
+.fc-label{font-size:clamp(8px,.95vw,10px);letter-spacing:2px;color:var(--muted);text-transform:uppercase;}
+.fc-icon{font-size:clamp(16px,2.2vw,24px);line-height:1;}
+.fc-temp{font-family:'Roboto Condensed',sans-serif;font-size:clamp(14px,2vw,20px);font-weight:700;color:var(--white);line-height:1;}
+.fc-temp-lo{font-family:'Roboto Condensed',sans-serif;font-size:clamp(10px,1.4vw,14px);color:var(--muted);line-height:1;}
+.fc-precip{font-size:clamp(8px,.95vw,10px);color:#7abfdf;letter-spacing:1px;}
+.fc-precip.snow{color:#b8d8f0;}
+
+/* loading/error */
+.fc-loading{padding:16px 24px;color:var(--muted);font-size:12px;letter-spacing:2px;}
+.err{color:#c07070;}
+</style>
+</head>
+<body>
+
+<div class="bg-glow"></div>
+<div class="bg-grid"></div>
+
+<!-- ══ TOP BAR ══ -->
+<div class="top-bar">
+  <div class="tb-left">
+    <div class="tb-icon" id="tb-icon">·</div>
+    <div class="tb-temp" id="tb-temp">&nbsp;</div>
+    <div class="tb-meta">
+      <div class="tb-location" id="tb-location">Locating…</div>
+      <div class="tb-desc"     id="tb-desc">&nbsp;</div>
+    </div>
+  </div>
+  <div class="tb-right">
+    <div class="tb-pill">
+      <div class="tb-pill-lbl">Feels Like</div>
+      <div class="tb-pill-val" id="tb-feels">—</div>
+      <div class="tb-pill-unit" id="tb-feels-unit">°C</div>
+    </div>
+    <div class="tb-sep"></div>
+    <div class="tb-pill">
+      <div class="tb-pill-lbl">Humidity</div>
+      <div class="tb-pill-val" id="tb-hum">—</div>
+      <div class="tb-pill-unit">%</div>
+    </div>
+    <div class="tb-sep"></div>
+    <div class="tb-pill">
+      <div class="tb-pill-lbl">Wind</div>
+      <div class="tb-pill-val" id="tb-wind">—</div>
+      <div class="tb-pill-unit">km/h</div>
+    </div>
+    <div class="tb-sep"></div>
+    <div class="tb-pill">
+      <div class="tb-pill-lbl">Precip</div>
+      <div class="tb-pill-val" id="tb-precip">—</div>
+      <div class="tb-pill-unit" id="tb-precip-unit">mm</div>
+    </div>
+    <div class="tb-sep"></div>
+    <div class="tb-toggle">
+      <button id="btn-c" class="active" onclick="setUnit('C')">°C</button>
+      <button id="btn-f" onclick="setUnit('F')">°F</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ CLOCK ══ -->
+<div class="clock-section">
+  <div class="date-line" id="date-display">— — —</div>
+  <div class="time-wrap">
+    <span class="time-hm" id="clk-h">12</span>
+    <span class="time-colon">:</span>
+    <span class="time-hm" id="clk-m">00</span>
+    <div class="time-side">
+      <div class="time-ampm" id="clk-ampm">AM</div>
+      <div class="time-sec"  id="clk-s">00</div>
+    </div>
+  </div>
+  <div class="clock-rule"></div>
+</div>
+
+<!-- ══ BOTTOM PANEL ══ -->
+<div class="bottom-panel">
+  <div class="panel-tabs">
+    <button class="panel-tab active" id="tab-hourly" onclick="showTab('hourly')">Hourly · 24h</button>
+    <button class="panel-tab"        id="tab-daily"  onclick="showTab('daily')">Daily · 7 days</button>
+  </div>
+  <div class="forecast-row" id="forecast-row">
+    <div class="fc-loading">Fetching forecast…</div>
+  </div>
+</div>
+
+<script>
+// ══════════════════════════════════════
+// CLOCK
+// ══════════════════════════════════════
+function pad(n){ return n < 10 ? '0'+n : ''+n; }
+
+var DAYS   = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+var MONTHS = ['January','February','March','April','May','June',
+              'July','August','September','October','November','December'];
+var SHORT_DAYS = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+
+function tick(){
+  var now = new Date();
+  var h = now.getHours(), m = now.getMinutes(), s = now.getSeconds();
+  var ampm = h >= 12 ? 'PM' : 'AM';
+  h = h % 12; if(h===0) h=12;
+  document.getElementById('clk-h').textContent  = pad(h);
+  document.getElementById('clk-m').textContent  = pad(m);
+  document.getElementById('clk-s').textContent  = pad(s);
+  document.getElementById('clk-ampm').textContent = ampm;
+  document.getElementById('date-display').textContent =
+    DAYS[now.getDay()] + '  ·  ' + MONTHS[now.getMonth()] + ' ' + now.getDate() + ', ' + now.getFullYear();
+}
+setInterval(tick, 1000);
+tick();
+
+// ══════════════════════════════════════
+// WEATHER DATA
+// ══════════════════════════════════════
+var wUnit     = 'C';
+var wCurrent  = null;
+var wHourly   = null;
+var wDaily    = null;
+var activeTab = 'hourly';
+var userLat   = null, userLon = null;
+
+var ICONS = {
+  0:'☀',1:'🌤',2:'⛅',3:'☁',
+  45:'🌫',48:'🌫',
+  51:'🌦',53:'🌦',55:'🌧',
+  61:'🌧',63:'🌧',65:'🌧',
+  71:'🌨',73:'🌨',75:'❄',
+  80:'🌦',81:'🌧',82:'⛈',
+  95:'⛈',96:'⛈',99:'⛈'
+};
+var DESCS = {
+  0:'Clear sky',1:'Mainly clear',2:'Partly cloudy',3:'Overcast',
+  45:'Foggy',48:'Icy fog',
+  51:'Light drizzle',53:'Drizzle',55:'Heavy drizzle',
+  61:'Light rain',63:'Moderate rain',65:'Heavy rain',
+  71:'Light snow',73:'Moderate snow',75:'Heavy snow',
+  80:'Rain showers',81:'Heavy showers',82:'Violent showers',
+  95:'Thunderstorm',96:'Thunderstorm + hail',99:'Thunderstorm'
+};
+
+// WMO codes that indicate snow
+var SNOW_CODES = {71:1,73:1,75:1,77:1,85:1,86:1};
+
+function isSnow(code){ return !!SNOW_CODES[code]; }
+
+function toF(c){ return Math.round(c * 9/5 + 32); }
+function dispTemp(c){ return wUnit === 'C' ? Math.round(c) : toF(c); }
+function unitSuf(){ return '°' + wUnit; }
+
+function setUnit(u){
+  wUnit = u;
+  document.getElementById('btn-c').className = u==='C' ? 'active' : '';
+  document.getElementById('btn-f').className = u==='F' ? 'active' : '';
+  if(wCurrent) renderTopBar();
+  renderForecast();
+}
+
+// ── TOP BAR render ──
+function renderTopBar(){
+  var d = wCurrent;
+  document.getElementById('tb-icon').textContent  = d.icon;
+  document.getElementById('tb-temp').innerHTML    = dispTemp(d.tempC) + '<sup>' + unitSuf() + '</sup>';
+  document.getElementById('tb-desc').textContent  = d.desc;
+  document.getElementById('tb-feels').textContent = dispTemp(d.feelsC);
+  document.getElementById('tb-feels-unit').textContent = unitSuf();
+  document.getElementById('tb-hum').textContent   = d.hum;
+  document.getElementById('tb-wind').textContent  = d.wind;
+
+  // precipitation
+  var precip = d.precip;
+  var snow   = isSnow(d.code);
+  if(snow){
+    // convert mm water equivalent → cm snow (rough: 1mm rain ≈ 1cm snow)
+    var cm = precip > 0 ? (precip).toFixed(1) : '0';
+    document.getElementById('tb-precip').textContent      = cm;
+    document.getElementById('tb-precip-unit').textContent = 'cm snow';
+  } else {
+    document.getElementById('tb-precip').textContent      = precip > 0 ? precip.toFixed(1) : '0';
+    document.getElementById('tb-precip-unit').textContent = 'mm rain';
+  }
+}
+
+// ── FORECAST render ──
+function showTab(tab){
+  activeTab = tab;
+  document.getElementById('tab-hourly').className = 'panel-tab' + (tab==='hourly' ? ' active' : '');
+  document.getElementById('tab-daily').className  = 'panel-tab' + (tab==='daily'  ? ' active' : '');
+  renderForecast();
+}
+
+function renderForecast(){
+  var row = document.getElementById('forecast-row');
+  if(!wHourly && !wDaily){ row.innerHTML = '<div class="fc-loading">Loading…</div>'; return; }
+
+  var html = '';
+  var now  = new Date();
+
+  if(activeTab === 'hourly' && wHourly){
+    var h = wHourly;
+    var nowHour = now.getHours();
+    var todayStr = now.toISOString().slice(0,10);
+    // find starting index = current hour
+    var startIdx = 0;
+    for(var i=0; i<h.time.length; i++){
+      if(h.time[i].slice(0,13) === now.toISOString().slice(0,13)){ startIdx=i; break; }
+    }
+    for(var j=startIdx; j<Math.min(startIdx+25, h.time.length); j++){
+      var timeStr = h.time[j]; // "2025-05-09T14:00"
+      var tParts  = timeStr.split('T');
+      var hParts  = tParts[1] ? tParts[1].split(':') : ['00'];
+      var hh      = parseInt(hParts[0], 10);
+      var ampm2   = hh >= 12 ? 'PM' : 'AM';
+      var h12     = hh % 12; if(h12===0) h12=12;
+      var label   = j===startIdx ? 'Now' : (pad(h12)+' '+ampm2);
+      var code    = h.weathercode[j];
+      var icon    = ICONS[code] || '🌡';
+      var temp    = dispTemp(h.temperature_2m[j]);
+      var snow2   = isSnow(code);
+      var precip  = h.precipitation[j] || 0;
+      var precipStr = '';
+      if(precip > 0){
+        if(snow2){
+          precipStr = '<div class="fc-precip snow">❄ '+(precip).toFixed(1)+' cm</div>';
+        } else {
+          precipStr = '<div class="fc-precip">💧 '+(precip).toFixed(1)+' mm</div>';
+        }
+      }
+      var isNow = j === startIdx;
+      html += '<div class="fc-card'+(isNow?' now-card':'')+'">' +
+              '<div class="fc-label">'+label+'</div>' +
+              '<div class="fc-icon">'+icon+'</div>' +
+              '<div class="fc-temp">'+temp+unitSuf()+'</div>' +
+              precipStr +
+              '</div>';
+    }
+  }
+
+  if(activeTab === 'daily' && wDaily){
+    var dd = wDaily;
+    for(var k=0; k<Math.min(7, dd.time.length); k++){
+      var dateStr2 = dd.time[k]; // "2025-05-09"
+      var dObj  = new Date(dateStr2 + 'T12:00:00');
+      var dayLbl = k===0 ? 'Today' : SHORT_DAYS[dObj.getDay()];
+      var code2  = dd.weathercode[k];
+      var icon2  = ICONS[code2] || '🌡';
+      var hi     = dispTemp(dd.temperature_2m_max[k]);
+      var lo     = dispTemp(dd.temperature_2m_min[k]);
+      var snow3  = isSnow(code2);
+      var precip2 = dd.precipitation_sum[k] || 0;
+      var precipStr2 = '';
+      if(precip2 > 0){
+        if(snow3){
+          precipStr2 = '<div class="fc-precip snow">❄ '+(precip2).toFixed(1)+' cm</div>';
+        } else {
+          precipStr2 = '<div class="fc-precip">💧 '+(precip2).toFixed(1)+' mm</div>';
+        }
+      }
+      var isToday = k===0;
+      html += '<div class="fc-card'+(isToday?' now-card':'')+'">' +
+              '<div class="fc-label">'+dayLbl+'</div>' +
+              '<div class="fc-icon">'+icon2+'</div>' +
+              '<div class="fc-temp">'+hi+unitSuf()+'</div>' +
+              '<div class="fc-temp-lo">'+lo+unitSuf()+'</div>' +
+              precipStr2 +
+              '</div>';
+    }
+  }
+
+  row.innerHTML = html || '<div class="fc-loading err">No data</div>';
+}
+
+// ── API fetch ──
+function fetchWeather(lat, lon, city){
+  document.getElementById('tb-location').textContent =
+    city ? city.toUpperCase() : (lat.toFixed(2)+' · '+lon.toFixed(2));
+
+  var url = 'https://api.open-meteo.com/v1/forecast' +
+    '?latitude=' + lat + '&longitude=' + lon +
+    '&current_weather=true' +
+    '&hourly=temperature_2m,weathercode,precipitation,relativehumidity_2m,apparent_temperature,windspeed_10m' +
+    '&daily=weathercode,temperature_2m_max,temperature_2m_min,precipitation_sum' +
+    '&wind_speed_unit=kmh&timezone=auto';
+
+  var xhr = new XMLHttpRequest();
+  xhr.open('GET', url, true);
+  xhr.onreadystatechange = function(){
+    if(xhr.readyState !== 4) return;
+    if(xhr.status === 200){
+      try{
+        var r  = JSON.parse(xhr.responseText);
+        var cw = r.current_weather;
+        var code = cw.weathercode;
+        // find current hour index
+        var nowH = new Date().toISOString().slice(0,13);
+        var idx  = 0;
+        if(r.hourly && r.hourly.time){
+          for(var i=0; i<r.hourly.time.length; i++){
+            if(r.hourly.time[i].slice(0,13)===nowH){ idx=i; break; }
+          }
+        }
+        wCurrent = {
+          code:   code,
+          icon:   ICONS[code]  || '🌡',
+          desc:   DESCS[code]  || 'Unknown',
+          tempC:  cw.temperature,
+          feelsC: r.hourly ? r.hourly.apparent_temperature[idx] : cw.temperature,
+          hum:    r.hourly ? r.hourly.relativehumidity_2m[idx]  : '—',
+          wind:   Math.round(cw.windspeed),
+          precip: r.hourly ? (r.hourly.precipitation[idx] || 0) : 0
+        };
+        wHourly = r.hourly  || null;
+        wDaily  = r.daily   || null;
+        renderTopBar();
+        renderForecast();
+      } catch(e){
+        document.getElementById('tb-desc').innerHTML = '<span class="err">Parse error</span>';
+      }
+    } else {
+      document.getElementById('tb-desc').innerHTML = '<span class="err">Unavailable</span>';
+    }
+  };
+  xhr.send();
+}
+
+function geoName(lat, lon, cb){
+  var xhr = new XMLHttpRequest();
+  xhr.open('GET','https://nominatim.openstreetmap.org/reverse?format=json&lat='+lat+'&lon='+lon,true);
+  xhr.setRequestHeader('Accept-Language','en');
+  xhr.onreadystatechange = function(){
+    if(xhr.readyState!==4) return;
+    var city='';
+    if(xhr.status===200){
+      try{
+        var d=JSON.parse(xhr.responseText);
+        city=d.address.city||d.address.town||d.address.village||d.address.county||'';
+      }catch(e){}
+    }
+    cb(city);
+  };
+  xhr.send();
+}
+
+function init(){
+  if(!navigator.geolocation){ fetchWeather(45.5017,-73.5673,'Montréal'); return; }
+  navigator.geolocation.getCurrentPosition(
+    function(p){
+      userLat = p.coords.latitude; userLon = p.coords.longitude;
+      geoName(userLat, userLon, function(c){ fetchWeather(userLat, userLon, c); });
+    },
+    function(){ fetchWeather(45.5017,-73.5673,'Montréal'); },
+    {timeout:8000, maximumAge:300000}
+  );
+}
+
+init();
+setInterval(init, 600000);
+</script>
+</body>
+</html>
