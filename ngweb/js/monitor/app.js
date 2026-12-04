@@ -198,16 +198,25 @@ async function connectSelected() {
     if (!d || app.busy) return;
     const chans = [...$('channelTable').querySelectorAll('input[data-ch]')].filter(c => c.checked).map(c => Number(c.dataset.ch));
     if (!chans.length) { log(d.name, 'tick the channels to connect first'); return; }
-    const first = !app.channels.some(c => c.device === d);
+    const firstConnect = !app.channels.some(c => c.device === d);
     setBusy('connecting ' + d.name);
-    if (first) log(d.name, 'connecting (can take several seconds)...');
+    if (firstConnect) log(d.name, 'connecting (can take several seconds)...');
+    // The first channel opens the device (several seconds). Only a DEVICE_NOT_READY before the
+    // device is open means it failed to connect; once open, an out-of-range channel is just
+    // skipped. Opening also reveals the real mode, so the channel list is refreshed then (a
+    // wireless sensor added with an unknown mode showed all 8 channels and mask 0xFF).
+    let opened = !firstConnect;
     for (const ch of chans) {
         const r = await app.session.connectChannel(d.handle, ch);
-        if (first && ch === chans[0] && !r.error) refreshDeviceMode(d);
+        if (!opened && r.error === Err.DEVICE_NOT_READY) {
+            log(d.name, 'could not connect: ' + (app.session.deviceError(d.handle) || ErrName[r.error]));
+            break;
+        }
+        if (!opened) { opened = true; refreshDeviceMode(d); }
         const name = channelName(d.wireless, d.mode, ch);
         if (r.error) {
-            log(d.name, `channel ${ch} ${name}: ${ErrName[r.error]}${app.session.deviceError(d.handle) ? ' (' + app.session.deviceError(d.handle) + ')' : ''}`);
-            if (first && !app.channels.some(c => c.device === d)) { log(d.name, 'device did not connect: remaining channels skipped'); break; }
+            const why = r.error === Err.OUT_OF_RANGE ? `not available in ${ModeName[d.mode]} mode` : ErrName[r.error];
+            log(d.name, `channel ${ch} ${name}: ${why}`);
             continue;
         }
         addChannel(d, ch, r.channel, r.sampleRate);
