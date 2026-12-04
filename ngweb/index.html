@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NGDevices Monitor</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="css/monitor.css">
+</head>
+<body>
+<div class="app">
+  <!-- toolbar -->
+  <header class="toolbar">
+    <button id="btnAdd" class="primary" title="Opens the browser's Bluetooth device chooser">Add device…</button>
+    <span class="sim">
+      <select id="simKind" title="Simulated sensor (no hardware needed)">
+        <option value="TPS">Sim TPS</option><option value="EMG">Sim EMG</option>
+        <option value="EKG">Sim EKG</option><option value="EEG">Sim EEG</option>
+      </select>
+      <button id="btnSim" title="Adds a simulated sensor that speaks the real protocol">Add simulated</button>
+    </span>
+    <span id="scanStatus" class="muted"></span>
+    <span class="spacer"></span>
+    <button id="btnStart">Start</button>
+    <button id="btnPause">Pause</button>
+    <button id="btnResume">Resume</button>
+    <button id="btnStop">Stop</button>
+    <button id="btnRelease">Release</button>
+    <span id="sessionState" class="badge">NO SESSION</span>
+  </header>
+
+  <main class="body">
+    <!-- left column -->
+    <section class="left">
+      <div class="card">
+        <div class="card-head">Devices</div>
+        <div class="table-wrap devices">
+          <table id="deviceTable">
+            <thead><tr><th></th><th>Device</th><th>Type</th><th class="r">RSSI</th><th class="r">Battery</th><th>State</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <div class="card-foot"><button id="btnAddToSession">Add selected to session</button></div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">Channels</div>
+        <div class="card-body">
+          <select id="deviceSelect"></select>
+          <div class="table-wrap channels">
+            <table id="channelTable">
+              <thead><tr><th></th><th>#</th><th>Channel</th><th>Status</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="card-foot"><span id="connectInfo" class="muted mono"></span><button id="btnConnect">Connect selected channels</button></div>
+      </div>
+
+      <div class="card grow">
+        <div class="card-head">Events</div>
+        <pre id="events" class="events"></pre>
+      </div>
+    </section>
+
+    <!-- right column -->
+    <section class="right card">
+      <div class="card-head"><span>Connected channels</span><span id="gridSummary" class="muted summary"></span></div>
+      <div id="gridHost" class="grid-host"><canvas id="grid"></canvas></div>
+      <div class="card-foot muted note">Tick “Graph” to open the big graph of a channel; untick it (or close the graph) to close it.</div>
+    </section>
+  </main>
+
+  <footer id="statusBar" class="status"></footer>
+</div>
+<div id="graphLayer"></div>
+<script type="module" src="js/monitor/app.js"></script>
+</body>
+</html>
