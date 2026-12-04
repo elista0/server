@@ -17,6 +17,7 @@ const POLL_MS = 40, SCREEN_MS = 100, BATTERY_MS = 5000, STALL_WARN_MS = 2000, MA
 const REALIGN_ON_SYNC = true;     // after a SYNC, discard what is buffered on every channel
 
 const $ = (id) => document.getElementById(id);
+const $$ = (sel) => [...document.querySelectorAll(sel)];
 const { Err, ErrName, State, StateName, DeviceType, Mode, ModeName } = NG;
 
 ////////////////////////////////////////////////////////////////////////////// names and units
@@ -86,6 +87,16 @@ function updateStatusBar() {
     const parts = [`${app.devices.length} device(s) in session`, `${app.channels.length} channel(s)`, `poll ${POLL_MS} ms`, 'Web Bluetooth' + (NG.isSupported() ? '' : ' NOT AVAILABLE in this browser')];
     if (app.busy) parts.push('busy: ' + app.busyText);
     $('statusBar').textContent = parts.join('  ·  ');
+    $('tabLiveCount').textContent = app.channels.length ? String(app.channels.length) : '';
+}
+
+// Mobile tab switcher (the tab bar shows only on narrow screens).
+const mq = window.matchMedia('(max-width: 860px)');
+function setTab(t) {
+    $$('.app')[0].dataset.tab = t;
+    $$('.tabs button').forEach(b => b.classList.toggle('active', b.dataset.tab === t));
+    if (t === 'live') { view.resize(); view.redraw(); }     // the canvas had no size while hidden
+    if (t === 'events') { const el = $('events'); el.scrollTop = el.scrollHeight; }
 }
 function updateSummary() {
     $('gridSummary').textContent = app.blockRate
@@ -112,6 +123,7 @@ function renderDevices() {
         cb.type = 'checkbox'; cb.checked = e.checked && !sd; cb.disabled = !!sd;
         cb.addEventListener('change', () => { e.checked = cb.checked; updateButtons(); });
         tr.insertCell().appendChild(cb);
+        tr.addEventListener('click', (ev) => { if (ev.target !== cb && !cb.disabled) { cb.checked = !cb.checked; cb.dispatchEvent(new Event('change')); } });
         const name = tr.insertCell(); name.textContent = e.name + (p.bluetoothDevice && p.bluetoothDevice.simulated ? ' (sim)' : ''); name.className = 'name';
         tr.insertCell().textContent = ModeName[sd ? sd.mode : NG.modeOf(p)];
         const rssi = tr.insertCell(); rssi.className = 'r'; rssi.textContent = p.DB ? p.DB : '-';
@@ -180,10 +192,12 @@ function fillChannelList() {
         const available = (d.mask & (1 << ch)) !== 0;
         const connected = app.channels.find(c => c.device === d && c.index === ch);
         const tr = tb.insertRow(), cbCell = tr.insertCell();
+        let cb = null;
         if (!connected && available) {
-            const cb = document.createElement('input'); cb.type = 'checkbox'; cb.checked = true; cb.dataset.ch = ch;
+            cb = document.createElement('input'); cb.type = 'checkbox'; cb.checked = true; cb.dataset.ch = ch;
             cbCell.appendChild(cb);
         }
+        tr.addEventListener('click', (ev) => { if (cb && ev.target !== cb) cb.checked = !cb.checked; });
         tr.insertCell().textContent = ch;
         tr.insertCell().textContent = channelName(d.wireless, d.mode, ch);
         const st = tr.insertCell();
@@ -259,6 +273,7 @@ function start() {
     if (e) { log('session', 'start refused: ' + ErrName[e]); return; }
     app.stalledSince = 0; app.stallReported = false;
     setState('started', 'STARTED'); log('session', 'STARTED');
+    if (mq.matches) setTab('live');       // on a phone, jump to the live view
 }
 function pause() { app.session.pause(); setState('paused', 'PAUSED'); log('session', 'PAUSED'); }
 function resume() { app.session.resume(); app.stalledSince = 0; app.stallReported = false; setState('started', 'RESUMED'); log('session', 'RESUMED'); }
@@ -397,6 +412,7 @@ function init() {
     $('btnResume').addEventListener('click', resume);
     $('btnStop').addEventListener('click', stop);
     $('btnRelease').addEventListener('click', release);
+    $$('.tabs button').forEach(b => b.addEventListener('click', () => setTab(b.dataset.tab)));
     setInterval(pollAndRead, POLL_MS);
     setInterval(refreshScreen, SCREEN_MS);
     setInterval(readBattery, BATTERY_MS);

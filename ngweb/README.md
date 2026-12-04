@@ -25,6 +25,12 @@ The rest works as in the MFC app:
 
 The wireless link profile (the former API key) is built into the code, so there is no box to fill in.
 
+## Phones and tablets
+
+The layout adapts to the screen. On a narrow screen it becomes a tabbed single column - **Setup** (devices + channels), **Live** (one card per channel with a full-width trace and a big **Graph** button), and **Events** - with touch-sized controls; tapping a table row toggles its checkbox, the channel list scrolls with a finger, and the big graph opens full-screen. Starting a session jumps to the Live tab.
+
+Web Bluetooth on mobile works in **Android Chrome**. **iOS does not support Web Bluetooth** in Safari or Chrome, so on an iPhone/iPad only the simulated sensors work (a native wrapper such as Bluefy would be needed for real sensors). Keep the tab in the foreground while recording.
+
 ## Notes
 
 - **Wireless mode before connecting:** the EMG/EKG/EEG mode is only known before connecting if the browser can watch advertisements. Chrome needs `chrome://flags/#enable-experimental-web-platform-features` for that. Without it the mode shows `?`, the channel list offers all 8 channels, and the real mode and mask are shown once the first channel connects. EMG channel 0 is then refused.

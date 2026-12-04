@@ -46,8 +46,8 @@ class BigGraphWindow {
               <label><input type="checkbox" data-k="raw" checked>Raw</label>
               <label><input type="checkbox" data-k="rms" checked>RMS</label>
               <label><input type="checkbox" data-k="fft" checked>FFT</label>
-              <label><input type="checkbox" data-k="auto" checked>Autoscale</label>
-              <button title="Close">×</button></span></div>
+              <label><input type="checkbox" data-k="auto" checked>Auto</label>
+              <button class="bg-close" title="Close">×</button></span></div>
             <div class="bg-canvas-host"><canvas></canvas></div><div class="bg-readout"></div>`;
         w.querySelector('b').textContent = title;
         (this.info.parent || document.getElementById('graphLayer') || document.body).appendChild(w);
@@ -60,7 +60,7 @@ class BigGraphWindow {
             if (cb.dataset.k === 'auto' && !cb.checked) this.scale = this.lastRange;   // freeze the current scale
             this.dirty = true;
         }));
-        w.querySelector('button').addEventListener('click', () => { if (this.onClose) this.onClose(); else this.destroy(); });
+        w.querySelector('.bg-close').addEventListener('click', () => { if (this.onClose) this.onClose(); else this.destroy(); });
         // drag by the title bar, bring to front on click
         const bar = w.querySelector('.bg-title');
         bar.addEventListener('pointerdown', (e) => {
