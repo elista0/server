@@ -5,7 +5,7 @@
 // BVP and some round-robin fields are encrypted with an LFSR; the seed arrives in two RR fields
 // and sync is reached on the second seed pair. Lost frames are counted from the frame counter
 // and reported as "inserts" so the session can fill the gaps.
-import { Units } from '../constants.js';
+import { Units } from '../constants.js?v=8';
 
 export const FrameError = Object.freeze({ NoError: 0, CheckSumError: 1, WaitingSync: 2, LostSync: 3, InvalidData: 4 });
 export const FieldFlag = Object.freeze({ None: 0, Temperature: 1, SC: 2, Accelerometer: 3, Battery: 4, BVPBias: 5, BVP: 6 });

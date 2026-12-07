@@ -1,8 +1,8 @@
 // wireless/channelProcessor.js - one sensor's frames to session-rate samples (WirelessChannelProcessor.h)
 // Per input value: gap fill (linear, up to 1 s) -> start alignment drop -> gain -> rate conversion -> emit.
 // Channels: 0 = A, 1 = B, 2-4 accel X/Y/Z (g), 5-7 gyro X/Y/Z (deg/s). EEG channel 0 = zeros.
-import { WirelessRateConverter, CHANNELS } from './rateConverter.js';
-import { WMode, RATE_EMG, RATE_EXG, RATE_MOTION, ACCEL_GAIN, GYRO_GAIN, channelGain } from './defs.js';
+import { WirelessRateConverter, CHANNELS } from './rateConverter.js?v=8';
+import { WMode, RATE_EMG, RATE_EXG, RATE_MOTION, ACCEL_GAIN, GYRO_GAIN, channelGain } from './defs.js?v=8';
 
 const MAX_GAP_SECONDS = 1;
 

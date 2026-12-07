@@ -1,6 +1,6 @@
 // tps/rateConverter.js - TPS rates to session rates (TPSChannelRateConverter.h)
 //   BVP 300 -> 256, SC/Temp 15 -> x3 interpolated 45 -> 32, Acc 75 -> x2 interpolated 150 -> 80
-import { FieldFlag } from './protocol.js';
+import { FieldFlag } from './protocol.js?v=8';
 
 class Interpolate {
     constructor(factor) { this.factor = factor; this.arr = new Float64Array(factor); this.first = true; this.last = 0; }

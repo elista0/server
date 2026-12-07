@@ -4,8 +4,8 @@
 //   EEG  ch 1     500 Hz  x64  hold ->  32 kHz  low-pass  82 Hz (8th)  /125 ->  256 Hz
 //   all  ch 2-7   100 Hz  x32  hold ->   3.2 kHz (no filter)            /25  ->  128 Hz
 // "/down" keeps one sample every 'down' with a fractional counter (drift correction).
-import { ButterworthLowPass } from './butterworth.js';
-import { WMode, RATE_EMG, RATE_EXG, RATE_MOTION } from './defs.js';
+import { ButterworthLowPass } from './butterworth.js?v=8';
+import { WMode, RATE_EMG, RATE_EXG, RATE_MOTION } from './defs.js?v=8';
 
 export const CHANNELS = 8;
 

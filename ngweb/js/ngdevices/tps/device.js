@@ -1,10 +1,10 @@
 // tps/device.js - TPS device (TPSDevice.h): notifications only, no commands.
 // Sync: the protocol reports sync when the encryption seed is found; 600 ms without a good
 // frame while synced = sync lost. A dropped link is reconnected every 2 s.
-import { Err, DeviceType, GattProfile } from '../constants.js';
-import { BleTransport } from '../transport.js';
-import { TpsProtocol, FrameError, newTpsFrame } from './protocol.js';
-import { sleep } from '../mutex.js';
+import { Err, DeviceType, GattProfile } from '../constants.js?v=8';
+import { BleTransport } from '../transport.js?v=8';
+import { TpsProtocol, FrameError, newTpsFrame } from './protocol.js?v=8';
+import { sleep } from '../mutex.js?v=8';
 
 const SYNC_TIMEOUT_MS = 600;
 const RECONNECT_MS = 2000;

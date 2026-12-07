@@ -7,12 +7,13 @@
 //              "Graph" opens the big graph (bigGraph.js)
 // Reading: every 40 ms the available samples of all channels are polled and data is read only
 // in whole aligned blocks (1 / gcd of the rates), so every channel advances by the same time.
-import { NG } from '../ngdevices/ngdevices.js';
-import { createSimDevice } from '../sim/simulator.js';
-import { ChannelView } from './channelView.js';
-import { MiniGraph } from './miniGraph.js';
-import { onBigGraphShow, onBigGraphData, onBigGraphHide } from './bigGraph.js';
+import { NG } from '../ngdevices/ngdevices.js?v=8';
+import { createSimDevice } from '../sim/simulator.js?v=8';
+import { ChannelView } from './channelView.js?v=8';
+import { MiniGraph } from './miniGraph.js?v=8';
+import { onBigGraphShow, onBigGraphData, onBigGraphHide } from './bigGraph.js?v=8';
 
+const BUILD = '8';
 const POLL_MS = 40, SCREEN_MS = 100, BATTERY_MS = 5000, STALL_WARN_MS = 2000, MAX_EVENT_LINES = 500;
 const REALIGN_ON_SYNC = true;     // after a SYNC, discard what is buffered on every channel
 
@@ -84,7 +85,7 @@ function updateButtons() {
 function setState(state, label) { app.state = state; $('sessionState').textContent = label; updateButtons(); }
 function setBusy(text) { app.busy = !!text; app.busyText = text || ''; updateButtons(); updateStatusBar(); }
 function updateStatusBar() {
-    const parts = [`${app.devices.length} device(s) in session`, `${app.channels.length} channel(s)`, `poll ${POLL_MS} ms`, 'Web Bluetooth' + (NG.isSupported() ? '' : ' NOT AVAILABLE in this browser')];
+    const parts = [`${app.devices.length} device(s) in session`, `${app.channels.length} channel(s)`, `poll ${POLL_MS} ms`, 'Web Bluetooth' + (NG.isSupported() ? '' : ' NOT AVAILABLE in this browser'), 'build ' + BUILD];
     if (app.busy) parts.push('busy: ' + app.busyText);
     $('statusBar').textContent = parts.join('  ·  ');
     $('tabLiveCount').textContent = app.channels.length ? String(app.channels.length) : '';

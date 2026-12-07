@@ -1,7 +1,7 @@
 // wireless/protocol.js - wireless sensor protocol (WirelessProtocol.h)
 // SLIP packets with a channel byte: 'A' replies, 'B' events, 'C' data, 'E' battery/temp, 'F' gyro/accel.
 // Replies and events are text "name,index,result[,args]"; data and motion are binary.
-import * as D from './defs.js';
+import * as D from './defs.js?v=8';
 
 const enc = new TextEncoder(), dec = new TextDecoder();
 

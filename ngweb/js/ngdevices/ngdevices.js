@@ -1,6 +1,6 @@
 // ngdevices.js - NGDevices for the browser (Web Bluetooth). Public API.
 //
-//   import { NG } from './ngdevices/ngdevices.js';
+//   import { NG } from './ngdevices/ngdevices.js?v=8';
 //   const params = await NG.requestDevice();         // browser chooser (needs a user click)
 //   const session = NG.createSession((device, state) => ...);   // NG.State.ONLINE / SYNC / ...
 //   session.addDevice(params, 0);                    // handles 0, 1, 2, ...
@@ -12,9 +12,9 @@
 // Same behaviour as the Windows DLL: TPS decryption and gap counting, wireless handshake and
 // supervision, gap fill, rate conversion to 256/32/80 (TPS) and 2048/256/128 Hz (wireless),
 // sync groups, start alignment and clock-drift correction.
-import { Err, ErrName, State, StateName, DeviceType, Mode, ModeName, Units, TPSChannel, COMPANY_ID, ALL_SERVICES } from './constants.js';
-import { Session } from './session.js';
-import { applyLinkProfile } from './config.js';
+import { Err, ErrName, State, StateName, DeviceType, Mode, ModeName, Units, TPSChannel, COMPANY_ID, ALL_SERVICES } from './constants.js?v=8';
+import { Session } from './session.js?v=8';
+import { applyLinkProfile } from './config.js?v=8';
 
 export function isSupported() {
     return typeof navigator !== 'undefined' && !!navigator.bluetooth;

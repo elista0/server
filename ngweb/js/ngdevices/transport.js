@@ -2,8 +2,8 @@
 //
 // One GATT operation at a time: Web Bluetooth rejects overlapping operations
 // ("GATT operation already in progress"), so writes and notification changes are queued.
-import { Err } from './constants.js';
-import { Mutex, sleep } from './mutex.js';
+import { Err } from './constants.js?v=8';
+import { Mutex, sleep } from './mutex.js?v=8';
 
 export class BleTransport {
     // device: a BluetoothDevice (from requestDevice/getDevices, or the simulator)

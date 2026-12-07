@@ -2,13 +2,13 @@
 // They speak the real protocols (encrypted TPS frames; SLIP commands, replies, data and motion
 // packets), so the library and the monitor can be tested without hardware.
 //
-//   import { createSimDevice } from './sim/simulator.js';
+//   import { createSimDevice } from './sim/simulator.js?v=8';
 //   const bt = createSimDevice({ kind: 'EMG', name: 'WM000101', ppm: 40, loss: 0.001 });
 //   const params = NG.paramsFromDevice(bt);  ...  session.addDevice(params, 0)
-import { GattProfile, COMPANY_ID } from '../ngdevices/constants.js';
-import { nextSeed, RR, TPS_KEYS } from '../ngdevices/tps/protocol.js';
-import { encodeSlip, splitFields, hex, dotNetNowMs } from '../ngdevices/wireless/protocol.js';
-import * as D from '../ngdevices/wireless/defs.js';
+import { GattProfile, COMPANY_ID } from '../ngdevices/constants.js?v=8';
+import { nextSeed, RR, TPS_KEYS } from '../ngdevices/tps/protocol.js?v=8';
+import { encodeSlip, splitFields, hex, dotNetNowMs } from '../ngdevices/wireless/protocol.js?v=8';
+import * as D from '../ngdevices/wireless/defs.js?v=8';
 
 const delay = (ms) => new Promise(r => setTimeout(r, ms));
 

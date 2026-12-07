@@ -5,17 +5,17 @@
 // sync flushes that group. Each connected channel has a buffer at the session rate; the
 // application reads it with getAvailableData / getData. State changes are reported through the
 // callback given to the constructor: onStateChange(deviceHandle, State.*).
-import { Err, State, DeviceType, tickMs } from './constants.js';
-import { CircularBuffer } from './circularBuffer.js';
-import { TpsDevice } from './tps/device.js';
-import { FrameError } from './tps/protocol.js';
-import { TpsRateConverter, TPS_RATES } from './tps/rateConverter.js';
-import { WirelessDevice } from './wireless/device.js';
-import { WirelessChannelProcessor } from './wireless/channelProcessor.js';
-import { WirelessRateConverter } from './wireless/rateConverter.js';
-import { modeFromConfigModel, WMode } from './wireless/defs.js';
-import { DriftControl } from './driftControl.js';
-import { linkProfile } from './config.js';
+import { Err, State, DeviceType, tickMs } from './constants.js?v=8';
+import { CircularBuffer } from './circularBuffer.js?v=8';
+import { TpsDevice } from './tps/device.js?v=8';
+import { FrameError } from './tps/protocol.js?v=8';
+import { TpsRateConverter, TPS_RATES } from './tps/rateConverter.js?v=8';
+import { WirelessDevice } from './wireless/device.js?v=8';
+import { WirelessChannelProcessor } from './wireless/channelProcessor.js?v=8';
+import { WirelessRateConverter } from './wireless/rateConverter.js?v=8';
+import { modeFromConfigModel, WMode } from './wireless/defs.js?v=8';
+import { DriftControl } from './driftControl.js?v=8';
+import { linkProfile } from './config.js?v=8';
 
 const SessionState = { Idle: 0, Started: 1, Paused: 2, Resumed: 3, Stopped: 4 };
 const GroupTPS = 0, GroupWireless = 1;

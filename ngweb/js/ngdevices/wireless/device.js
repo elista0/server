@@ -4,12 +4,12 @@
 // GetDeviceInfo, reverse time sync) -> up. While up: keep-alive every second and silence
 // supervision; a lost link is reopened every 2 s and the stream restarted.
 // Commands wait for the reply with the same index; one command at a time.
-import { Err, DeviceType, GattProfile, tickMs } from '../constants.js';
-import { BleTransport } from '../transport.js';
-import { Mutex, sleep } from '../mutex.js';
-import * as D from './defs.js';
-import { WirelessProtocol, encodeCommand, encodeEventAck, parseStreamConfig, parseSysInfo, sampleRate, channelA, channelB, hex } from './protocol.js';
-import { linkProfile } from '../config.js';
+import { Err, DeviceType, GattProfile, tickMs } from '../constants.js?v=8';
+import { BleTransport } from '../transport.js?v=8';
+import { Mutex, sleep } from '../mutex.js?v=8';
+import * as D from './defs.js?v=8';
+import { WirelessProtocol, encodeCommand, encodeEventAck, parseStreamConfig, parseSysInfo, sampleRate, channelA, channelB, hex } from './protocol.js?v=8';
+import { linkProfile } from '../config.js?v=8';
 
 const LinkState = { Closed: 0, Opening: 1, Up: 2, Recovering: 3 };
 
