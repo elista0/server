@@ -31,7 +31,7 @@ On a narrow screen the layout becomes three tabs with the title and session stat
 
 - **Setup** - *Add device…* and the simulated-sensor controls for pairing, the paired-devices table, and *Add selected to session*.
 - **Channels** - the session-device selector, its channel list, and *Connect selected channels*.
-- **Live** - one card per connected channel (sensor, channel, rate, read time, buffer, last value, a full-width 1 s trace and a **Graph** button), plus the **Start/Pause/Resume/Stop/Release** controls, which appear only on this view.
+- **Live** - one card per connected channel (sensor, channel, rate, read time, buffer, last value, a full-width 1 s trace and a **Graph** button), plus a single compact row of **icon buttons** (Start ▶, Pause ⏸, Resume ⏵, Stop ⏹, Release ⏏), which live inside this view only.
 
 The app advances you Setup → Channels → Live as you add devices, connect channels and start. Table rows are tappable, the lists scroll with a finger, and the big graph opens full-screen. On a wide screen it stays the single-page desktop layout (devices, channels and events down the left, the full channel table on the right).
 

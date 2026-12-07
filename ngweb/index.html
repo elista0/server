@@ -12,15 +12,8 @@
   <!-- header: title + session status (always on top); session controls show on the Live view -->
   <header class="toolbar">
     <span class="brand">NGDevices&nbsp;Monitor</span>
-    <span id="sessionState" class="badge">NO SESSION</span>
     <span class="spacer"></span>
-    <div class="session-controls">
-      <button id="btnStart">Start</button>
-      <button id="btnPause">Pause</button>
-      <button id="btnResume">Resume</button>
-      <button id="btnStop">Stop</button>
-      <button id="btnRelease">Release</button>
-    </div>
+    <span id="sessionState" class="badge">NO SESSION</span>
   </header>
 
   <!-- tab bar (phones/tablets only) -->
@@ -73,6 +66,13 @@
     <!-- live: connected channels -->
     <section class="pane live card">
       <div class="card-head"><span>Connected channels</span><span id="gridSummary" class="muted summary"></span></div>
+      <div class="session-bar">
+        <button id="btnStart" class="iconbtn start" title="Start" aria-label="Start"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>
+        <button id="btnPause" class="iconbtn" title="Pause" aria-label="Pause"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg></button>
+        <button id="btnResume" class="iconbtn start" title="Resume" aria-label="Resume"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="3" height="14" rx="1"/><path d="M11 5v14l9-7z"/></svg></button>
+        <button id="btnStop" class="iconbtn" title="Stop" aria-label="Stop"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="1.5"/></svg></button>
+        <button id="btnRelease" class="iconbtn release" title="Release" aria-label="Release"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5l7 9H5z"/><rect x="5" y="16" width="14" height="3" rx="1"/></svg></button>
+      </div>
       <div id="gridHost" class="grid-host"><canvas id="grid"></canvas></div>
       <div class="card-foot muted note">Tap “Graph” to open the big graph of a channel; tap it again (or close the graph) to close it.</div>
     </section>
