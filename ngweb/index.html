@@ -9,22 +9,11 @@
 </head>
 <body>
 <div class="app" data-tab="setup">
-  <!-- toolbar -->
+  <!-- header: title + session status (always on top); session controls show on the Live view -->
   <header class="toolbar">
     <span class="brand">NGDevices&nbsp;Monitor</span>
     <span id="sessionState" class="badge">NO SESSION</span>
     <span class="spacer"></span>
-    <div class="controls">
-      <button id="btnAdd" class="primary" title="Opens the browser's Bluetooth device chooser">Add device…</button>
-      <span class="sim">
-        <select id="simKind" title="Simulated sensor (no hardware needed)" aria-label="Simulated sensor type">
-          <option value="TPS">Sim TPS</option><option value="EMG">Sim EMG</option>
-          <option value="EKG">Sim EKG</option><option value="EEG">Sim EEG</option>
-        </select>
-        <button id="btnSim" title="Adds a simulated sensor that speaks the real protocol">Add sim</button>
-      </span>
-      <span id="scanStatus" class="muted"></span>
-    </div>
     <div class="session-controls">
       <button id="btnStart">Start</button>
       <button id="btnPause">Pause</button>
@@ -37,15 +26,25 @@
   <!-- tab bar (phones/tablets only) -->
   <nav class="tabs">
     <button data-tab="setup" class="active">Setup</button>
+    <button data-tab="channels">Channels</button>
     <button data-tab="live">Live <span id="tabLiveCount" class="tab-count"></span></button>
-    <button data-tab="events">Events</button>
   </nav>
 
   <main class="body">
-    <!-- setup pane: devices + channels -->
+    <!-- setup: pair/add devices, then add selected to the session -->
     <section class="pane setup">
       <div class="card">
-        <div class="card-head">Devices</div>
+        <div class="card-head"><span>Devices</span><span id="scanStatus" class="muted"></span></div>
+        <div class="setup-controls">
+          <button id="btnAdd" class="primary" title="Opens the browser's Bluetooth device chooser">Add device…</button>
+          <span class="sim">
+            <select id="simKind" title="Simulated sensor (no hardware needed)" aria-label="Simulated sensor type">
+              <option value="TPS">Sim TPS</option><option value="EMG">Sim EMG</option>
+              <option value="EKG">Sim EKG</option><option value="EEG">Sim EEG</option>
+            </select>
+            <button id="btnSim" title="Adds a simulated sensor that speaks the real protocol">Add sim</button>
+          </span>
+        </div>
         <div class="table-wrap devices">
           <table id="deviceTable">
             <thead><tr><th></th><th>Device</th><th>Type</th><th class="r">RSSI</th><th class="r">Battery</th><th>State</th></tr></thead>
@@ -54,35 +53,34 @@
         </div>
         <div class="card-foot"><button id="btnAddToSession">Add selected to session</button></div>
       </div>
+    </section>
 
-      <div class="card channels-card">
+    <!-- channels: pick a session device and connect its channels -->
+    <section class="pane channels">
+      <div class="card">
         <div class="card-head">Channels</div>
-        <div class="card-body">
-          <select id="deviceSelect" aria-label="Session device"></select>
-          <div class="table-wrap channels">
-            <table id="channelTable">
-              <thead><tr><th></th><th>#</th><th>Channel</th><th>Status</th></tr></thead>
-              <tbody></tbody>
-            </table>
-          </div>
+        <div class="card-body"><select id="deviceSelect" aria-label="Session device"></select></div>
+        <div class="table-wrap channels">
+          <table id="channelTable">
+            <thead><tr><th></th><th>#</th><th>Channel</th><th>Status</th></tr></thead>
+            <tbody></tbody>
+          </table>
         </div>
         <div class="card-foot"><span id="connectInfo" class="muted mono"></span><button id="btnConnect">Connect selected channels</button></div>
       </div>
     </section>
 
-    <!-- events pane -->
-    <section class="pane events-pane">
-      <div class="card grow">
-        <div class="card-head">Events</div>
-        <pre id="events" class="events"></pre>
-      </div>
-    </section>
-
-    <!-- live pane: connected channels -->
+    <!-- live: connected channels -->
     <section class="pane live card">
       <div class="card-head"><span>Connected channels</span><span id="gridSummary" class="muted summary"></span></div>
       <div id="gridHost" class="grid-host"><canvas id="grid"></canvas></div>
       <div class="card-foot muted note">Tap “Graph” to open the big graph of a channel; tap it again (or close the graph) to close it.</div>
+    </section>
+
+    <!-- events: always visible, compact, autoscrolls to the newest line -->
+    <section class="events-panel card">
+      <div class="card-head">Events</div>
+      <pre id="events" class="events"></pre>
     </section>
   </main>
 

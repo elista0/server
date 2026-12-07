@@ -27,7 +27,13 @@ The wireless link profile (the former API key) is built into the code, so there 
 
 ## Phones and tablets
 
-The layout adapts to the screen. On a narrow screen it becomes a tabbed single column - **Setup** (devices + channels), **Live** (one card per channel with a full-width trace and a big **Graph** button), and **Events** - with touch-sized controls; tapping a table row toggles its checkbox, the channel list scrolls with a finger, and the big graph opens full-screen. Starting a session jumps to the Live tab.
+On a narrow screen the layout becomes three tabs with the title and session status fixed on top and a compact, autoscrolling **Events** strip fixed at the bottom:
+
+- **Setup** - *Add device…* and the simulated-sensor controls for pairing, the paired-devices table, and *Add selected to session*.
+- **Channels** - the session-device selector, its channel list, and *Connect selected channels*.
+- **Live** - one card per connected channel (sensor, channel, rate, read time, buffer, last value, a full-width 1 s trace and a **Graph** button), plus the **Start/Pause/Resume/Stop/Release** controls, which appear only on this view.
+
+The app advances you Setup → Channels → Live as you add devices, connect channels and start. Table rows are tappable, the lists scroll with a finger, and the big graph opens full-screen. On a wide screen it stays the single-page desktop layout (devices, channels and events down the left, the full channel table on the right).
 
 Web Bluetooth on mobile works in **Android Chrome**. **iOS does not support Web Bluetooth** in Safari or Chrome, so on an iPhone/iPad only the simulated sensors work (a native wrapper such as Bluefy would be needed for real sensors). Keep the tab in the foreground while recording.
 

@@ -96,7 +96,6 @@ function setTab(t) {
     $$('.app')[0].dataset.tab = t;
     $$('.tabs button').forEach(b => b.classList.toggle('active', b.dataset.tab === t));
     if (t === 'live') { view.resize(); view.redraw(); }     // the canvas had no size while hidden
-    if (t === 'events') { const el = $('events'); el.scrollTop = el.scrollHeight; }
 }
 function updateSummary() {
     $('gridSummary').textContent = app.blockRate
@@ -173,6 +172,7 @@ function addSelectedToSession() {
     fillDeviceSelect(app.devices.length - 1);
     renderDevices();
     updateStatusBar();
+    if (mq.matches && app.devices.length) setTab('channels');
 }
 function fillDeviceSelect(select) {
     const sel = $('deviceSelect');
@@ -240,6 +240,7 @@ async function connectSelected() {
     setBusy(null);
     fillChannelList();
     readBattery();
+    if (mq.matches && app.channels.length) setTab('live');
 }
 // The sensor reports its mode once connected: names and mask may change.
 function refreshDeviceMode(d) {
