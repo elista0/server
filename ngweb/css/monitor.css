@@ -24,13 +24,15 @@ input[type=password], input[type=text], select { padding: 4px 8px; border: 1px s
 
 /* session controls: a single compact row of icon buttons, inside the Live view only */
 .session-bar { display: flex; gap: 8px; padding: 6px 10px; border-bottom: 1px solid var(--line2); }
-.iconbtn { display: inline-flex; align-items: center; justify-content: center; width: 42px; height: 34px; padding: 0;
-  border: 1px solid #d1d1d1; border-radius: 6px; background: #fdfdfd; color: var(--text); cursor: pointer; }
-.iconbtn svg { width: 20px; height: 20px; fill: currentColor; }
+.iconbtn { display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  min-width: 56px; padding: 5px 8px; border: 1px solid #d1d1d1; border-radius: 6px; background: #fdfdfd; color: var(--text);
+  cursor: pointer; font-size: 10px; line-height: 1; }
+.iconbtn svg { display: block; width: 22px; height: 22px; fill: currentColor; }
+.ib-label { font-weight: 600; letter-spacing: .2px; }
 .iconbtn:hover:not(:disabled) { background: #f0f0f0; }
 .iconbtn.start { color: var(--ok-fg); }
 .iconbtn.release { color: #b4322a; }
-.iconbtn:disabled { color: #c4c4c4; cursor: default; }   /* after the colour variants, so a disabled button greys out */
+.iconbtn:disabled { color: #aeaeae; cursor: default; }   /* after the colour variants, so a disabled button greys out */
 .badge { min-width: 104px; text-align: center; padding: 4px 10px; border-radius: 4px; font-weight: 600; background: #ebebeb; color: #505050; }
 .badge.started { background: var(--ok-bg); color: var(--ok-fg); }
 .badge.paused { background: var(--warn-bg); color: var(--warn-fg); }
@@ -103,8 +105,8 @@ td.dim { color: #9a9a9a; }
   .brand { font-size: 15px; flex: 1; }
   .badge { min-width: 90px; }
   /* session icon buttons fill the row and are touch-sized */
-  .session-bar { gap: 10px; padding: 8px 12px; }
-  .iconbtn { flex: 1 1 0; height: 46px; }
+  .session-bar { gap: 8px; padding: 8px 10px; }
+  .iconbtn { flex: 1 1 0; min-width: 0; padding: 8px 2px; gap: 3px; font-size: 11px; }
   .iconbtn svg { width: 24px; height: 24px; }
 
   .tabs { display: flex; position: sticky; z-index: 20; }
