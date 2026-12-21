@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate">
+<title>EMG Flight</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="css/game.css">
+</head>
+<body>
+<div id="app">
+
+  <!-- connect -->
+  <section id="screen-connect" class="screen center">
+    <div class="card">
+      <h1>EMG&nbsp;Flight ✈</h1>
+      <p class="sub">Fly through the rings by contracting your muscle. Relax to descend, contract to climb.</p>
+      <div class="btn-col">
+        <button id="btnChooser" class="primary">Connect EMG sensor…</button>
+        <button id="btnSim">Use simulated EMG (mouse-controlled)</button>
+        <button id="btnPractice" class="ghost">Practice without a sensor</button>
+      </div>
+      <p id="connectStatus" class="status"></p>
+      <p class="hint">A real EMG sensor needs Chrome or Edge over https or localhost. The simulated sensor runs the real signal pipeline, driven by your mouse/finger height.</p>
+    </div>
+  </section>
+
+  <!-- calibrate -->
+  <section id="screen-calibrate" class="screen center hidden">
+    <div class="card">
+      <h2>Calibration</h2>
+      <p id="calInstruct" class="sub">We will measure your muscle at rest, then during contraction.</p>
+      <div id="calStage" class="cal-stage">
+        <div class="cal-track"><div id="calFill" class="cal-fill"></div></div>
+        <div id="calPhase" class="cal-phase">Ready</div>
+      </div>
+      <div class="btn-row">
+        <button id="btnCalStart" class="primary">Begin calibration</button>
+        <button id="btnCalSkip" class="ghost">Skip</button>
+        <button id="btnToGame" class="primary hidden">Start game ▶</button>
+      </div>
+      <p class="hint">With the simulated sensor, move the mouse/finger down over the bar to relax and up to contract.</p>
+    </div>
+  </section>
+
+  <!-- play -->
+  <section id="screen-play" class="screen hidden">
+    <canvas id="game"></canvas>
+    <div id="overlay" class="overlay hidden"></div>
+    <div id="hud">
+      <div class="controls">
+        <label>Speed <input id="spd" type="range" min="120" max="520" step="10" value="240"><span id="spdVal">240</span></label>
+        <label>Ring spacing <input id="spc" type="range" min="240" max="760" step="10" value="420"><span id="spcVal">420</span></label>
+        <label>Ring size <input id="ringsz" type="range" min="9" max="24" step="1" value="16"><span id="ringszVal">16%</span></label>
+      </div>
+      <div class="buttons">
+        <button id="btnPause">Pause</button>
+        <button id="btnRestart">Restart</button>
+        <button id="btnRecal">Recalibrate</button>
+      </div>
+    </div>
+    <div id="buildTag" class="build"></div>
+  </section>
+
+</div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

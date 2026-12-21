@@ -253,8 +253,11 @@ class WirelessSensor {
     stopStream() { this.streaming = false; clearInterval(this.timer); clearInterval(this.statusTimer); }
     sample(ch, t) {
         if (this.kind === 'EMG') {
-            const burst = (t % 4) < 1.5 ? 1 : 0.08;                      // contraction 1.5 s every 4 s
-            return Math.round((Math.random() * 2 - 1) * 2500 * burst);
+            // if a drive function is supplied (e.g. a game), the muscle effort follows it (0..1);
+            // otherwise auto-bursts 1.5 s every 4 s
+            const level = this.drive ? Math.max(0, Math.min(1, this.drive())) : ((t % 4) < 1.5 ? 1 : 0.08);
+            const amp = 60 + 2600 * level * level;                       // rest noise floor + effort
+            return Math.round((Math.random() * 2 - 1) * amp);
         }
         if (this.kind === 'EEG') return Math.round(200 * Math.sin(2 * Math.PI * 10 * t) + 80 * (Math.random() * 2 - 1));
         if (ch === 0) return Math.round(300 * Math.sin(2 * Math.PI * 0.25 * t));                // respiration
@@ -304,10 +307,11 @@ class WirelessSensor {
 
 ////////////////////////////////////////////////////////////////////////////// factory
 // kind: 'TPS' | 'EMG' | 'EKG' | 'EEG'; ppm: clock error; loss: fraction of packets lost
-export function createSimDevice({ kind = 'TPS', name, ppm = 0, loss = 0 } = {}) {
+export function createSimDevice({ kind = 'TPS', name, ppm = 0, loss = 0, drive = null } = {}) {
     const isTps = kind === 'TPS';
     name = name || (isTps ? 'TPS' + String(100000 + Math.floor(Math.random() * 899999)) : (kind === 'EMG' ? 'WM' : 'WE') + String(Math.floor(Math.random() * 999999)).padStart(6, '0'));
     const sensor = isTps ? new TpsSensor({ name, ppm, loss }) : new WirelessSensor({ kind, ppm, loss });
+    if (!isTps) sensor.drive = drive;
     const variant = isTps ? GattProfile.TPS[1] : GattProfile.Wireless[0];
     const dev = new SimDevice(name, variant, sensor);
     sensor.device = dev;

@@ -7,8 +7,8 @@
 //              "Graph" opens the big graph (bigGraph.js)
 // Reading: every 40 ms the available samples of all channels are polled and data is read only
 // in whole aligned blocks (1 / gcd of the rates), so every channel advances by the same time.
-import { NG } from '../ngdevices/ngdevices.js?v=8';
-import { createSimDevice } from '../sim/simulator.js?v=8';
+import { NG } from '../../common/ngdevices/ngdevices.js?v=8';
+import { createSimDevice } from '../../common/sim/simulator.js?v=8';
 import { ChannelView } from './channelView.js?v=8';
 import { MiniGraph } from './miniGraph.js?v=8';
 import { onBigGraphShow, onBigGraphData, onBigGraphHide } from './bigGraph.js?v=8';
